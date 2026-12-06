@@ -33,6 +33,11 @@ def main():
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(ENTRY_LINE + "\n")
     os.chmod(path, 0o644)
+    # Read back and verify: the file the judge reads must be exactly
+    # the line plus one trailing newline, nothing more.
+    with open(path, "r", encoding="utf-8", newline="") as handle:
+        written = handle.read()
+    assert written == ENTRY_LINE + "\n", "entry.txt round-trip mismatch"
 
 
 if __name__ == "__main__":
